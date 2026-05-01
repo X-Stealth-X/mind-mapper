@@ -149,8 +149,12 @@ window.increaseSelectedNodeSize = function() {
 
     const node = nodes.find(n => n.id === activeNodeId);
     if (node) {
-        const newWidth = node.dimensions.width + increaseAmount;
-        const newHeight = node.dimensions.height + increaseAmount;
+        var newWidth = node.dimensions.width
+        var newHeight = node.dimensions.height 
+        newWidth-=newWidth
+        newHeight-=newHeight
+        newWidth = increaseAmount;
+        newHeight=increaseAmount;
         setNodeSize(activeNodeId, newWidth, newHeight);
     }
 }
