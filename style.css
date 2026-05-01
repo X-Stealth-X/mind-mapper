@@ -1,0 +1,164 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+}
+
+#controls {
+    padding: 10px 20px;
+    background-color: #2c3e50;
+    color: white;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#controls button, .upload-label {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: #3498db;
+    color: white;
+    transition: background-color 0.2s;
+}
+
+#controls button:hover, .upload-label:hover {
+    background-color: #2980b9;
+}
+
+#connect-mode-toggle.active {
+    background-color: #e74c3c;
+}
+
+#uploadFile {
+    display: none;
+}
+
+#mindmap-container {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - 50px);
+    overflow: auto;
+}
+
+/* --- Node Styling --- */
+.node {
+    position: absolute;
+    min-width: 180px;
+    min-height: 120px;
+    padding: 10px;
+    background-color: #ffffff;
+    border: 2px solid #34495e;
+    border-radius: 8px;
+    box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.2);
+    cursor: grab;
+    z-index: 10;
+    resize: both; /* Allows user resizing! */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.node.selected {
+    border-color: #f39c12; /* Highlight node when active for connection */
+    box-shadow: 0 0 15px #f39c12;
+}
+
+.node h3, .node p {
+    margin: 5px 0;
+    font-size: 1em;
+    color: #34495e;
+}
+
+.content-editable[contenteditable="true"] {
+    outline: none;
+    border-bottom: 1px dashed #bdc3c7;
+    flex-shrink: 0;
+}
+
+.node img {
+    max-width: 100%;
+    height: auto;
+    margin-top: 10px;
+    border-radius: 4px;
+    flex-grow: 1; /* Allows image to fill available space */
+}
+
+/* --- Connection Styling (SVG) --- */
+#connections {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none; /* Crucial: allows clicks to pass through to the container/nodes */
+}
+
+.edge-group {
+    pointer-events: all; /* Make the group itself clickable */
+}
+
+.connection-line {
+    stroke: #34495e;
+    stroke-width: 3;
+    fill: none;
+    transition: stroke 0.2s;
+}
+
+.connection-hitbox {
+    stroke: transparent;
+    stroke-width: 15; /* Invisible, fat line for easy clicking */
+    cursor: pointer;
+    fill: none;
+}
+
+.edge-group:hover .connection-line {
+    stroke: #e74c3c; /* Change color to signal disconnection possibility */
+    stroke-width: 4;
+}
+/* Add to style.css */
+.delete-node-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #e74c3c;
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 15; /* Ensure it's above the node content */
+    border: 2px solid #fff;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.delete-node-btn:hover {
+    background-color: #c0392b;
+}
+/* Add to style.css */
+.size-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-left: 10px;
+    border-left: 1px solid #45617a; /* Visual separator */
+}
+
+#size-amount {
+    width: 60px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+}

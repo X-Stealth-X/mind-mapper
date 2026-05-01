@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stealth-Mind-Map</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="controls">
+    <button onclick="addNode()">+ Add Node</button>
+    <button id="connect-mode-toggle" onclick="toggleConnectMode()"> Connect Mode: OFF</button>
+    
+    <div class="size-controls">
+        <input type="number" id="size-amount" value="50" min="10" title="Size increase amount!-!">
+        <button onclick="increaseSelectedNodeSize()">➕ Increase Selected Size</button>
+    </div>
+    
+    <button onclick="saveMindMap()">⬇ Download JSON</button>
+    <input type="file" id="uploadFile" accept=".json" onchange="loadMindMap(event)">
+    <label for="uploadFile" class="upload-label">⬆ Load JSON</label>
+</div>
+
+    <div id="mindmap-container">
+        <svg id="connections"></svg> 
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
